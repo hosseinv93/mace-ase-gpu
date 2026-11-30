@@ -1,0 +1,41 @@
+# Environments and build products
+env/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.torchinductor_cache/
+
+# Model weights and datasets (the small demonstration inputs are tracked explicitly)
+*.model
+*.pt
+*.pt2
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.xyz
+*.extxyz
+*.traj
+!examples/nacl/model.xyz
+!examples/water/model.xyz
+!examples/lic/model.xyz
+!examples/nacl/trained.model
+
+# Run outputs, logs and results
+logs/
+results/
+*.log
+*.out
+*.err
+environment.local.txt
+mace_call_*.npz
+
+# Credentials
+.env
+*.pem
+*.key
+*token*
+*secret*
