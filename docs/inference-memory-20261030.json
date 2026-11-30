@@ -1,0 +1,166 @@
+{
+  "date": "2026-10-30",
+  "probe_job": "2673841",
+  "integration_job": "2673879",
+  "settings": {
+    "dtype": "float64",
+    "accel": "cueq",
+    "compile": "default",
+    "graph": true,
+    "nl": "alchemiops",
+    "cutoff_A": 6.0,
+    "skin_A": 0.2
+  },
+  "probe": [
+    {
+      "variant": "freeze_only",
+      "size": "6x10x12",
+      "atoms": 10080,
+      "graphs": 2,
+      "edges": 1074240,
+      "budget": 1203200,
+      "passed": true,
+      "peak_allocated_GiB": 25.200856685638428
+    },
+    {
+      "variant": "original",
+      "size": "6x10x12",
+      "atoms": 10080,
+      "graphs": 2,
+      "edges": 1074240,
+      "budget": 1203200,
+      "passed": true,
+      "peak_allocated_GiB": 41.02346086502075
+    },
+    {
+      "variant": "patched",
+      "size": "6x10x12",
+      "atoms": 10080,
+      "graphs": 2,
+      "edges": 1074240,
+      "budget": 1203200,
+      "passed": true,
+      "peak_allocated_GiB": 19.255407333374023
+    },
+    {
+      "variant": "patched",
+      "size": "8x13x16",
+      "atoms": 23296,
+      "graphs": 2,
+      "edges": 2482688,
+      "budget": 2780672,
+      "passed": true,
+      "peak_allocated_GiB": 44.238542556762695
+    }
+  ],
+  "integration": [
+    {
+      "interface": "ase",
+      "n_atoms": 23296,
+      "status": "ok",
+      "dt_fs": 1.0,
+      "warmup_steps": 20,
+      "block_steps": 20,
+      "block_seconds": [
+        2.492535102999682,
+        2.495579524002096,
+        2.4992866210013744
+      ],
+      "ms_per_step": 124.77897620010481,
+      "etot_drift_meV_per_atom": -0.04062178852988866,
+      "model_sha256": "fa896e67bff54acfb4e16fa07075fcc12101049235e659925e7ef19a7890edca",
+      "peak_torch_memory_GiB": 43.80577850341797
+    },
+    {
+      "interface": "ase",
+      "n_atoms": 38304,
+      "status": "ok",
+      "dt_fs": 1.0,
+      "warmup_steps": 20,
+      "block_steps": 20,
+      "block_seconds": [
+        3.963734855002258,
+        3.937900536999223,
+        3.961465747001057
+      ],
+      "ms_per_step": 198.07328735005285,
+      "etot_drift_meV_per_atom": -0.04011062476439705,
+      "model_sha256": "fa896e67bff54acfb4e16fa07075fcc12101049235e659925e7ef19a7890edca",
+      "peak_torch_memory_GiB": 71.86421489715576
+    },
+    {
+      "interface": "gpumd",
+      "n_atoms": 23296,
+      "status": "ok",
+      "dt_fs": 1.0,
+      "warmup_steps": 20,
+      "block_steps": 20,
+      "block_seconds": [
+        2.52317,
+        2.54571,
+        2.51541
+      ],
+      "ms_per_step": 126.1585,
+      "etot_drift_meV_per_atom": -0.04062230898073592,
+      "model_sha256": "fa896e67bff54acfb4e16fa07075fcc12101049235e659925e7ef19a7890edca"
+    },
+    {
+      "interface": "gpumd",
+      "n_atoms": 38304,
+      "status": "ok",
+      "dt_fs": 1.0,
+      "warmup_steps": 20,
+      "block_steps": 20,
+      "block_seconds": [
+        4.3808,
+        4.38322,
+        4.38467
+      ],
+      "ms_per_step": 219.16099999999997,
+      "etot_drift_meV_per_atom": -0.04011107195162072,
+      "model_sha256": "fa896e67bff54acfb4e16fa07075fcc12101049235e659925e7ef19a7890edca"
+    }
+  ],
+  "reference_comparison": [
+    {
+      "variant": "gpumd",
+      "size": "8x13x16",
+      "max_abs_differences": {
+        "energy": 1.807347871363163e-08,
+        "forces": 3.050035959906161e-09
+      },
+      "drift_difference_meV_per_atom": -5.204271104411462e-07
+    },
+    {
+      "variant": "ase",
+      "size": "8x13x16",
+      "max_abs_differences": {
+        "energy": 2.0314473658800125e-08,
+        "forces": 4.839392775402018e-13
+      },
+      "drift_difference_meV_per_atom": 2.3736818066666387e-11
+    },
+    {
+      "variant": "gpumd",
+      "size": "9x16x19",
+      "max_abs_differences": {
+        "energy": 1.1245720088481903e-07,
+        "forces": 3.052197938835377e-09
+      },
+      "drift_difference_meV_per_atom": -4.4725712635557135e-07
+    },
+    {
+      "variant": "ase",
+      "size": "9x16x19",
+      "max_abs_differences": {
+        "energy": 1.0873191058635712e-07,
+        "forces": 5.174680128838816e-13
+      },
+      "drift_difference_meV_per_atom": -6.990268780482367e-11
+    }
+  ],
+  "local_tests": {
+    "backend_and_ase": 22,
+    "inference_boundary": 2
+  }
+}
