@@ -1,0 +1,4 @@
+# Required default GPU cell list; included by requirements.txt and install.sh.
+# Validated on x86_64 / H100. Explicit nl=torch and nl=matscipy remain available for tests.
+nvalchemi-toolkit-ops==0.4.1
+warp-lang==1.18.0

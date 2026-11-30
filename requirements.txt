@@ -1,0 +1,12 @@
+# Tested runtime stack for mace-ase-gpu and mace-gpumd-interface (Linux x86_64, Python 3.12, CUDA 12).
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.8.0+cu126
+numpy==1.26.4
+mace-torch==0.3.16
+cuequivariance==0.8.1
+cuequivariance-torch==0.8.1
+cuequivariance-ops-cu12==0.8.1
+cuequivariance-ops-torch-cu12==0.8.1
+ase==3.26.0
+matscipy==1.1.1
+-r requirements-gpu-nl.txt

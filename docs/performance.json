@@ -1,0 +1,102 @@
+{
+  "description": "GH200 float64 NVE timings: archived original ASE MACECalculator(enable_cueq=True) + ase.md.VelocityVerlet, and mace-ase-gpu (FastMACE + ASE VelocityVerlet, GPUDynamics) measured later with the same benchmark script, structures, seeded velocities and model files. Previous release = ase-mace-fast main (backend before radial sharing and float64 edge vectors), measured on the same node as the new code.",
+  "protocol": "20 warm-up steps, then three timed blocks; median ms/step; GPU synchronised at block ends; setup, model loading and compilation excluded. NVE, 300 K seeded Maxwell-Boltzmann velocities.",
+  "settings": "float64, accel=cueq, compile=default, graph=on, nl=alchemiops, skin=0.2 A, edge_margin=0.05, share_radial=auto (on for all three systems)",
+  "software": {
+    "torch": "2.10.0+cu130",
+    "mace-torch": "0.3.16",
+    "cuequivariance": "0.8.1",
+    "ase": "3.29.0",
+    "nvalchemi-toolkit-ops": "0.5.0",
+    "platform": "aarch64 GH200 (CSC Roihu)"
+  },
+  "systems": [
+    {
+      "system": "NaCl",
+      "model": "SuperSalt-swa",
+      "model_sha256": "ec81eb5e8360dbdb02766a466de12b415744f8ff399613001d855482497c31a5",
+      "atoms": 4096,
+      "cutoff_A": 8.0,
+      "timestep_fs": 1.0,
+      "block_steps": 24,
+      "original_ase_ms_per_step": 198.14563620699724,
+      "original_ase_record": {
+        "date": "2026-10-30T16:10:18",
+        "host": "rg3130",
+        "source": "cpmparing_models/results/ase_cueq/n8/result.json"
+      },
+      "fastmace_velocity_verlet_ms_per_step": 11.3085172973418,
+      "gpudynamics_ms_per_step": 10.638097330229357,
+      "previous_release_gpudynamics_ms_per_step": 11.884246671494717,
+      "new_records": {
+        "date": "2026-11-30",
+        "host": "rg2101"
+      },
+      "speedup_gpudynamics_vs_original_ase": 18.626040922181076,
+      "speedup_fastmace_vv_vs_original_ase": 17.521805113529226,
+      "gain_vs_previous_release": 1.1171402462848583,
+      "nve_energy_change_meV_per_atom": {
+        "previous": 0.0005481335279000632,
+        "new": 0.0005481335279000632
+      }
+    },
+    {
+      "system": "Water",
+      "model": "MACE-OFF23 medium",
+      "model_sha256": "4842c52ad210d6e1f84d6cf1ffa70fae25a7e0d755ed55cf223f43913f587db7",
+      "atoms": 5184,
+      "cutoff_A": 5.0,
+      "timestep_fs": 0.5,
+      "block_steps": 20,
+      "original_ase_ms_per_step": 156.43068884965032,
+      "original_ase_record": {
+        "date": "2026-10-30T18:42:05",
+        "host": "rg2120",
+        "source": "cpmparing_models/water/results/ase_cueq/n12/result.json"
+      },
+      "fastmace_velocity_verlet_ms_per_step": 27.513679605908692,
+      "gpudynamics_ms_per_step": 26.34244989603758,
+      "previous_release_gpudynamics_ms_per_step": 28.87238555122167,
+      "new_records": {
+        "date": "2026-11-30",
+        "host": "rg2101"
+      },
+      "speedup_gpudynamics_vs_original_ase": 5.938350057303538,
+      "speedup_fastmace_vv_vs_original_ase": 5.685560459025484,
+      "gain_vs_previous_release": 1.096040256892152,
+      "nve_energy_change_meV_per_atom": {
+        "previous": -0.08549199489528819,
+        "new": -0.08549199489528819
+      }
+    },
+    {
+      "system": "LiC6",
+      "model": "LiC_v6_stage2",
+      "model_sha256": "fa896e67bff54acfb4e16fa07075fcc12101049235e659925e7ef19a7890edca",
+      "atoms": 3136,
+      "cutoff_A": 6.0,
+      "timestep_fs": 1.0,
+      "block_steps": 32,
+      "original_ase_ms_per_step": 175.9872134687157,
+      "original_ase_record": {
+        "date": "2026-10-30T20:51:39",
+        "host": "rg3101",
+        "source": "cpmparing_models/lic/results/ase_cueq/n4x7x8/result.json"
+      },
+      "fastmace_velocity_verlet_ms_per_step": 16.08268306881655,
+      "gpudynamics_ms_per_step": 15.70307068323018,
+      "previous_release_gpudynamics_ms_per_step": 17.307412876107264,
+      "new_records": {
+        "date": "2026-11-30",
+        "host": "rg2101"
+      },
+      "speedup_gpudynamics_vs_original_ase": 11.207184697745657,
+      "speedup_fastmace_vv_vs_original_ase": 10.942652585745806,
+      "gain_vs_previous_release": 1.1021674184139292,
+      "nve_energy_change_meV_per_atom": {
+        "previous": -0.06027411462601238,
+        "new": -0.06027411462601238
+      }
+    }
+  ]
+}
