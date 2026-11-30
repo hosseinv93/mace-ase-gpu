@@ -15,6 +15,17 @@ The engine is the backend of
 (`gpumd_mace_fast.py`, `gpumd_mace_nl.py`, identical files). The model is used
 exactly as trained; in float64 the results match `MACECalculator` to rounding.
 
+![Time per MD step and speed-up over standard ASE for LiC6, NaCl and water](docs/md_speed.png)
+
+*MACE molecular dynamics on one NVIDIA GH200 GPU, float64 with cuEquivariance in
+every code. Top: time per step for stage-I LiC6 (56–38,304 atoms), NaCl
+(64–64,000 atoms) and water (81–41,472 atoms). Bottom: speed-up over the standard
+ASE `MACECalculator`. **ASE (modified)** is this package; **GPUMD** is
+[mace-gpumd-interface](https://github.com/hosseinv93/mace-gpumd-interface), which uses the same
+backend. The GPUMD interface is 9–30× faster than standard ASE for LiC6, 14–32× for
+NaCl and 5–19× for water, and this package nearly coincides with it. Figure from
+the [paper](#citation).*
+
 ## Install
 
 Requirements: **Linux x86_64**, an NVIDIA GPU with a driver for **CUDA 12.6**,
@@ -22,7 +33,7 @@ and **Python 3.12** with venv support. No compiler is needed. Installation
 downloads the pinned Python packages.
 
 ```bash
-git clone git@github.com:hosseinv93/mace-ase-gpu.git
+git clone https://github.com/hosseinv93/mace-ase-gpu.git
 cd mace-ase-gpu
 bash install.sh
 ```
@@ -112,7 +123,9 @@ options, stress conventions, the benchmark tool and diagnostic output.
 
 ## Performance and validation
 
-**Original ASE MACE** means `MACECalculator` with cuEquivariance and ASE's
+The figure at the top shows the measurements reported in the paper over the full
+range of sizes. The table below adds later runs of the current backend at one size
+per system. **Original ASE MACE** means `MACECalculator` with cuEquivariance and ASE's
 `VelocityVerlet`. On a **GH200**, in float64:
 
 | System | Atoms | Original ASE [ms/step] | FastMACE + ASE VelocityVerlet [ms/step] | GPUDynamics [ms/step] | GPUDynamics speed-up |
@@ -140,12 +153,40 @@ lists and CUDA graph state. CUDA tests skip without a GPU. To compare
 timings and accuracy for your own inputs, use
 [tools/benchmark_ase.py](tools/benchmark_ase.py) (`--help` lists the settings).
 
+## Scope and limits
+
 One GPU per calculator, fixed atom count and chemical identities. A structure
 with a different atom count or species rebuilds the backend (model reload and,
 with compilation, recompilation), so keep one calculator per system. Stress
 needs a cell with three non-zero vectors. Load trusted model files only: they
 are pickled PyTorch objects.
 
+## License
+
 Sources: LGPL-3.0-or-later. See [LICENSE](LICENSE), [COPYING](COPYING)
 and [NOTICE](NOTICE); MACE, PyTorch, cuEquivariance, ASE and the neighbor-list
 packages retain their own licenses.
+
+## Citation
+
+If you use this package, please cite the paper that introduces it:
+
+> H. Vahid, I. Abdolhosseini Sarsari, M. Karttunen, T. Ala-Nissila, and A. Hashemi, "Lithium-induced layer sliding and vibrational contributions to the intercalation voltage of graphite",
+> [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX) (2026).
+
+<!-- TODO: replace every XXXX.XXXXX with the arXiv number once the preprint is posted. -->
+
+```bibtex
+@misc{Vahid2026LiGraphite,
+  author        = {Vahid, Hossein and Abdolhosseini Sarsari, Ismaeil and Karttunen, Mikko and Ala-Nissila, Tapio and Hashemi, Arsalan},
+  title         = {Lithium-induced layer sliding and vibrational contributions to the intercalation voltage of graphite},
+  year          = {2026},
+  eprint        = {XXXX.XXXXX},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/XXXX.XXXXX}
+}
+```
+
+Please also cite [MACE](https://doi.org/10.52202/068431-0830) and
+[ASE](https://doi.org/10.1088/1361-648x/aa680e), on which this package builds, and the
+source of the model you run.
