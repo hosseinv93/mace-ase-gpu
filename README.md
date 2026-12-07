@@ -15,16 +15,14 @@ The engine is the backend of
 (`gpumd_mace_fast.py`, `gpumd_mace_nl.py`, identical files). The model is used
 exactly as trained; in float64 the results match `MACECalculator` to rounding.
 
-![Time per MD step and speed-up over standard ASE for LiC6, NaCl and water](docs/md_speed.png)
+![Time per MD step against the number of atoms for NaCl: this package, TorchSim, LAMMPS and standard ASE](docs/md_speed.png)
 
-*MACE molecular dynamics on one NVIDIA GH200 GPU, float64 with cuEquivariance in
-every code. Top: time per step for stage-I LiC6 (56–38,304 atoms), NaCl
-(64–64,000 atoms) and water (81–41,472 atoms). Bottom: speed-up over the standard
-ASE `MACECalculator`. **ASE (modified)** is this package; **GPUMD** is
-[mace-gpumd-interface](https://github.com/hosseinv93/mace-gpumd-interface), which uses the same
-backend. The GPUMD interface is 9–30× faster than standard ASE for LiC6, 14–32× for
-NaCl and 5–19× for water, and this package nearly coincides with it. Figure from
-the [paper](#citation).*
+*MACE molecular dynamics of NaCl (64–64,000 atoms) on one NVIDIA GH200 GPU, float64
+with cuEquivariance in every code. This package is 15–32× faster than the standard
+ASE `MACECalculator`. Its lead over TorchSim and LAMMPS is largest for small systems
+(30× and 23× at 64 atoms) and falls to 1.8× and 1.9× for the largest ones; LAMMPS ran
+out of memory at 64,000 atoms. For stage-I LiC6 and water, the speed-up over standard
+ASE is 10–33× and 5–18×. Data from the [paper](#citation).*
 
 ## Install
 
@@ -123,8 +121,8 @@ options, stress conventions, the benchmark tool and diagnostic output.
 
 ## Performance and validation
 
-The figure at the top shows the measurements reported in the paper over the full
-range of sizes. The table below adds later runs of the current backend at one size
+The figure at the top shows the NaCl measurements reported in the paper; the paper
+also covers LiC6 and water. The table below adds later runs of the current backend at one size
 per system. **Original ASE MACE** means `MACECalculator` with cuEquivariance and ASE's
 `VelocityVerlet`. On a **GH200**, in float64:
 
@@ -171,19 +169,17 @@ packages retain their own licenses.
 
 If you use this package, please cite the paper that introduces it:
 
-> H. Vahid, I. Abdolhosseini Sarsari, M. Karttunen, T. Ala-Nissila, and A. Hashemi, "Lithium-induced layer sliding and vibrational contributions to the intercalation voltage of graphite",
-> [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX) (2026).
-
-<!-- TODO: replace every XXXX.XXXXX with the arXiv number once the preprint is posted. -->
+> H. Vahid, I. Abdolhosseini Sarsari, A. Sharma, M. Karttunen, T. Ala-Nissila, and A. Hashemi, "Lithium-induced layer sliding and vibrational contributions to the intercalation voltage of graphite",
+> [arXiv:2612.07846](https://arxiv.org/abs/2612.07846) (2026).
 
 ```bibtex
 @misc{Vahid2026LiGraphite,
-  author        = {Vahid, Hossein and Abdolhosseini Sarsari, Ismaeil and Karttunen, Mikko and Ala-Nissila, Tapio and Hashemi, Arsalan},
+  author        = {Vahid, Hossein and Abdolhosseini Sarsari, Ismaeil and Sharma, Abhinav and Karttunen, Mikko and Ala-Nissila, Tapio and Hashemi, Arsalan},
   title         = {Lithium-induced layer sliding and vibrational contributions to the intercalation voltage of graphite},
   year          = {2026},
-  eprint        = {XXXX.XXXXX},
+  eprint        = {2612.07846},
   archivePrefix = {arXiv},
-  url           = {https://arxiv.org/abs/XXXX.XXXXX}
+  url           = {https://arxiv.org/abs/2612.07846}
 }
 ```
 
