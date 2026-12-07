@@ -15,7 +15,9 @@ The engine is the backend of
 (`gpumd_mace_fast.py`, `gpumd_mace_nl.py`, identical files). The model is used
 exactly as trained; in float64 the results match `MACECalculator` to rounding.
 
-![Time per MD step against the number of atoms for NaCl: this package, TorchSim, LAMMPS and standard ASE](docs/md_speed.png)
+<p align="center">
+  <img src="docs/md_speed.png" width="560" alt="Time per MD step against the number of atoms for NaCl: this package, TorchSim, LAMMPS and standard ASE">
+</p>
 
 *MACE molecular dynamics of NaCl (64–64,000 atoms) on one NVIDIA GH200 GPU, float64
 with cuEquivariance in every code. This package is 15–32× faster than the standard
