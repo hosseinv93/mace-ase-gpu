@@ -1,5 +1,9 @@
 # mace-ase-gpu
 
+[![release](https://img.shields.io/github/v/release/hosseinv93/mace-ase-gpu?color=orange)](https://github.com/hosseinv93/mace-ase-gpu/releases/latest)
+[![Paper](https://img.shields.io/badge/Paper-arXiv%3A2612.07846-007ec6)](https://arxiv.org/abs/2612.07846)
+[![License](https://img.shields.io/badge/License-LGPL--3.0--or--later-007ec6)](LICENSE)
+
 Run a trained MACE potential from ASE on one NVIDIA GPU. Two classes are
 provided:
 
